@@ -2,6 +2,10 @@
 
 A GitHub release browser inspired by [Komi Store](https://github.com/komi-store/komi-store). This independent implementation shares one React interface between a responsive website, an installable progressive web app and an Android WebView app.
 
+[Download website ZIP](https://github.com/Aakash-M-o-d-i/TimeKeeperStore/raw/refs/heads/main/downloads/TimeKeeperStore-web.zip) · [Android debug APK](https://github.com/Aakash-M-o-d-i/TimeKeeperStore/raw/refs/heads/main/downloads/TimeKeeperStore-debug.apk)
+
+![Time Keeper Store in the Manga theme](docs/store.png)
+
 ## Website
 
 With Node 24 and npm installed, run these commands from the repository root.
@@ -31,11 +35,11 @@ The script compiles the web assets and Java activity, aligns the APK, signs it w
 
 ## Catalog and privacy
 
-- The 20 entries in `src/catalog.json` contain editorial descriptions, repository names, star counts and release snapshots. Platform codes are A (Android), W (Windows), M (macOS) and L (Linux). Trending follows editorial order. New releases sorts the snapshots by date.
+- The 25 entries in `src/catalog.json` contain editorial descriptions, repository names, star counts and release snapshots. Platform codes are A (Android), W (Windows), M (macOS) and L (Linux). Explore supplements these entries with the public [Komi Store feed](https://github.com/komi-store/komi-store-backend-data). Top Charts merges its platform feeds and sorts by trending score, release date or stars. When the feeds are unavailable the local Trending chart uses average downloads per day since release.
 - Opening an app requests up to ten releases from GitHub, prioritizing stable builds. Search sends the query to the public GitHub repository search API after a short delay. GitHub rate limits apply. Unfiltered search results can include projects without installers. Release filenames are used to narrow the platform list.
 - The bundled catalog stays available offline. New searches on GitHub and file downloads need a connection. Review project ownership and publisher checksums before installing any third-party file.
-- Saved apps, collections, preferences and the last 100 download requests are stored locally. History tracks link clicks. The browser or OS handles download completion and installation.
+- Favorites, hidden and recently viewed entries, collections, preferences and the last 100 download requests are stored locally. History tracks link clicks. The browser or OS handles download completion and installation. Library → Updates compares requested versions to the latest stable release. The website cannot inspect installed software, install updates silently or sync a GitHub account.
 
 ## Artwork
 
-The store icon is adapted from the supplied clock and hands artwork. The banners are original generated illustrations. App logos identify their respective projects and come from [selfh.st icons](https://github.com/selfhst/icons). See [notices](public/notices.txt) for credits and library licenses.
+The store icon is adapted from the supplied clock and hands artwork. The Mount Fuji masthead is an original generated illustration. The Manga and Classic themes adapt the native Komi Store interface at [efda530](https://github.com/komi-store/komi-store/tree/efda530) to React. See the [Apache 2.0 license](public/komi-license.txt). App logos identify their respective projects and come from [selfh.st icons](https://github.com/selfhst/icons) and project repositories. See [notices](public/notices.txt) for credits and library licenses.

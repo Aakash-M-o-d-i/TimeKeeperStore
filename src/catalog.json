@@ -2,7 +2,7 @@
   {
     "id": "localsend",
     "name": "LocalSend",
-    "category": "Utilities",
+    "category": "Tools",
     "platforms": "AWML",
     "description": "Share files between nearby devices without an internet connection.",
     "repo": "localsend/localsend",
@@ -36,12 +36,17 @@
         "LocalSend-CLI-1.19.1-windows-arm-64.exe",
         "LocalSend-CLI-1.19.1-windows-x86-64.exe"
       ]
-    }
+    },
+    "language": "Dart",
+    "forks": 6140,
+    "issues": 1123,
+    "license": "Apache-2.0",
+    "downloads": 345090
   },
   {
     "id": "rustdesk",
     "name": "RustDesk",
-    "category": "Utilities",
+    "category": "Networking",
     "platforms": "AWML",
     "description": "Access and control remote desktops with a self-hosted alternative to TeamViewer.",
     "repo": "rustdesk/rustdesk",
@@ -82,12 +87,17 @@
         "rustdesk-update.json.sig",
         "rustdesk.sbom.json"
       ]
-    }
+    },
+    "language": "Rust",
+    "forks": 22543,
+    "issues": 271,
+    "license": "AGPL-3.0",
+    "downloads": 3135955
   },
   {
     "id": "obsidian",
     "name": "Obsidian",
-    "category": "Productivity",
+    "category": "Reading",
     "platforms": "AWML",
     "description": "A private, flexible workspace for notes and connected ideas.",
     "repo": "obsidianmd/obsidian-releases",
@@ -107,12 +117,17 @@
         "obsidian-1.15.1.tar.gz",
         "obsidian_1.15.1_amd64.deb"
       ]
-    }
+    },
+    "language": "",
+    "forks": 8079,
+    "issues": 4,
+    "license": null,
+    "downloads": 6697043
   },
   {
     "id": "zed",
     "name": "Zed",
-    "category": "Developer tools",
+    "category": "Tools",
     "platforms": "WML",
     "description": "A high-performance code editor built for speed and collaboration.",
     "repo": "zed-industries/zed",
@@ -137,12 +152,17 @@
         "Zed-x86_64.dmg",
         "Zed-x86_64.exe"
       ]
-    }
+    },
+    "language": "Rust",
+    "forks": 12215,
+    "issues": 2839,
+    "license": "NOASSERTION",
+    "downloads": 377488
   },
   {
     "id": "immich",
     "name": "Immich",
-    "category": "Photography",
+    "category": "Media",
     "platforms": "A",
     "description": "Back up, organize and explore your photos and videos on your own server.",
     "repo": "immich-app/immich",
@@ -163,12 +183,17 @@
         "hwaccel.transcoding.yml",
         "prometheus.yml"
       ]
-    }
+    },
+    "language": "TypeScript",
+    "forks": 7974,
+    "issues": 651,
+    "license": "AGPL-3.0",
+    "downloads": 59634
   },
   {
     "id": "appflowy",
     "name": "AppFlowy",
-    "category": "Productivity",
+    "category": "Tools",
     "platforms": "AWML",
     "description": "Organize projects, notes and tasks in a customizable workspace.",
     "repo": "AppFlowy-IO/AppFlowy",
@@ -199,12 +224,17 @@
         "native-appcast-macos-x86_64.xml",
         "native-appcast-windows-x86_64.xml"
       ]
-    }
+    },
+    "language": "Dart",
+    "forks": 6518,
+    "issues": 814,
+    "license": "AGPL-3.0",
+    "downloads": 109455
   },
   {
     "id": "bitwarden",
     "name": "Bitwarden",
-    "category": "Security",
+    "category": "Privacy",
     "platforms": "WML",
     "description": "Keep passwords and passkeys in an encrypted vault across devices.",
     "repo": "bitwarden/clients",
@@ -265,12 +295,17 @@
         "oss-latest.yml",
         "oss-macos-build-number.json"
       ]
-    }
+    },
+    "language": "TypeScript",
+    "forks": 2333,
+    "issues": 1725,
+    "license": "NOASSERTION",
+    "downloads": 113329
   },
   {
     "id": "brave",
     "name": "Brave",
-    "category": "Browsers",
+    "category": "Networking",
     "platforms": "AWML",
     "description": "Browse the web with built-in protection against ads and trackers.",
     "repo": "brave/brave-browser",
@@ -488,12 +523,17 @@
         "policy_templates.zip.sha256",
         "policy_templates.zip.sha256.asc"
       ]
-    }
+    },
+    "language": "",
+    "forks": 3325,
+    "issues": 12262,
+    "license": "MPL-2.0",
+    "downloads": 80179
   },
   {
     "id": "signal",
     "name": "Signal",
-    "category": "Communication",
+    "category": "Social",
     "platforms": "A",
     "description": "Private messaging, group chats and encrypted video calls.",
     "repo": "signalapp/Signal-Android",
@@ -505,12 +545,17 @@
       "files": [
         "Signal-Android-github-prod-universal-release-8.39.5.apk"
       ]
-    }
+    },
+    "language": "Kotlin",
+    "forks": 6987,
+    "issues": 485,
+    "license": "AGPL-3.0",
+    "downloads": 20733
   },
   {
     "id": "syncthing",
     "name": "Syncthing",
-    "category": "Utilities",
+    "category": "Networking",
     "platforms": "WML",
     "description": "Synchronize folders directly between computers you control.",
     "repo": "syncthing/syncthing",
@@ -556,12 +601,17 @@
         "syncthing_2.2.0_armel.deb",
         "syncthing_2.2.0_armhf.deb"
       ]
-    }
+    },
+    "language": "Go",
+    "forks": 5694,
+    "issues": 417,
+    "license": "MPL-2.0",
+    "downloads": 93549
   },
   {
     "id": "joplin",
     "name": "Joplin",
-    "category": "Productivity",
+    "category": "Reading",
     "platforms": "WML",
     "description": "Capture notes, to-do lists and web clippings in Markdown.",
     "repo": "laurent22/joplin",
@@ -592,7 +642,12 @@
         "latest-mac.yml",
         "latest.yml"
       ]
-    }
+    },
+    "language": "TypeScript",
+    "forks": 6568,
+    "issues": 682,
+    "license": "NOASSERTION",
+    "downloads": 425290
   },
   {
     "id": "audacity",
@@ -619,12 +674,17 @@
         "audacity-win-4.0.2-x86_64.msi",
         "CHECKSUMS.txt"
       ]
-    }
+    },
+    "language": "C++",
+    "forks": 2798,
+    "issues": 2017,
+    "license": "NOASSERTION",
+    "downloads": 2433004
   },
   {
     "id": "vscodium",
     "name": "VSCodium",
-    "category": "Developer tools",
+    "category": "Tools",
     "platforms": "WML",
     "description": "Community builds of VS Code without Microsoft telemetry.",
     "repo": "VSCodium/vscodium",
@@ -815,12 +875,17 @@
         "VSCodiumUserSetup-x64-1.143.17232.exe.sha1",
         "VSCodiumUserSetup-x64-1.143.17232.exe.sha256"
       ]
-    }
+    },
+    "language": "Shell",
+    "forks": 1965,
+    "issues": 148,
+    "license": "MIT",
+    "downloads": 2277593
   },
   {
     "id": "keepassxc",
     "name": "KeePassXC",
-    "category": "Security",
+    "category": "Privacy",
     "platforms": "WML",
     "description": "Manage your passwords in an encrypted offline database.",
     "repo": "keepassxreboot/keepassxc",
@@ -882,12 +947,17 @@
         "KeePassXC-2.8.0-x86_64.dmg.DIGEST",
         "KeePassXC-2.8.0-x86_64.dmg.sig"
       ]
-    }
+    },
+    "language": "C++",
+    "forks": 2162,
+    "issues": 1077,
+    "license": "NOASSERTION",
+    "downloads": 1719910
   },
   {
     "id": "logseq",
     "name": "Logseq",
-    "category": "Productivity",
+    "category": "Reading",
     "platforms": "AWML",
     "description": "Build a personal knowledge graph with linked notes and outlines.",
     "repo": "logseq/logseq",
@@ -925,12 +995,17 @@
         "SHA256SUMS.txt",
         "VERSION"
       ]
-    }
+    },
+    "language": "Clojure",
+    "forks": 2916,
+    "issues": 899,
+    "license": "AGPL-3.0",
+    "downloads": 2089775
   },
   {
     "id": "calibre",
     "name": "calibre",
-    "category": "Media",
+    "category": "Reading",
     "platforms": "WML",
     "description": "Manage, convert and read your e-book library.",
     "repo": "kovidgoyal/calibre",
@@ -948,12 +1023,17 @@
         "calibre-arm64-9.21.0.msi",
         "calibre-portable-installer-9.21.0.exe"
       ]
-    }
+    },
+    "language": "Python",
+    "forks": 2809,
+    "issues": 7,
+    "license": "GPL-3.0",
+    "downloads": 74946
   },
   {
     "id": "ferdium",
     "name": "Ferdium",
-    "category": "Communication",
+    "category": "Social",
     "platforms": "WML",
     "description": "Bring messaging services and web apps into a single desktop.",
     "repo": "ferdium/ferdium-app",
@@ -998,12 +1078,17 @@
         "latest-mac.yml",
         "latest.yml"
       ]
-    }
+    },
+    "language": "TypeScript",
+    "forks": 362,
+    "issues": 813,
+    "license": "Apache-2.0",
+    "downloads": 14380128
   },
   {
     "id": "proton-vpn",
     "name": "Proton VPN",
-    "category": "Security",
+    "category": "Privacy",
     "platforms": "A",
     "description": "Protect your internet connection with an encrypted VPN tunnel.",
     "repo": "ProtonVPN/android-app",
@@ -1016,12 +1101,17 @@
         "ProtonVPN-5.22.38.0.605223800.-production-vanilla-direct-release.apk",
         "ProtonVPN-5.22.38.0.605223800.-production-vanilla-openSource-release-fdroid.apk"
       ]
-    }
+    },
+    "language": "Kotlin",
+    "forks": 550,
+    "issues": 88,
+    "license": "GPL-3.0",
+    "downloads": 26843
   },
   {
     "id": "kavita",
     "name": "Kavita",
-    "category": "Media",
+    "category": "Reading",
     "platforms": "WML",
     "description": "Host a digital library of comics, manga and books.",
     "repo": "Kareadita/Kavita",
@@ -1040,7 +1130,12 @@
         "kavita-win-x64.tar.gz",
         "kavita-win-x86.tar.gz"
       ]
-    }
+    },
+    "language": "C#",
+    "forks": 721,
+    "issues": 151,
+    "license": "GPL-3.0",
+    "downloads": 1408
   },
   {
     "id": "jellyfin",
@@ -1065,6 +1160,181 @@
         "JellyfinMediaPlayer-1.12.0-windows-x64-legacy.exe",
         "JellyfinMediaPlayer-1.12.0-windows-x64.exe",
         "JellyfinMediaPlayer-1.12.0-windows-x86.exe"
+      ]
+    },
+    "language": "C++",
+    "forks": 619,
+    "issues": 384,
+    "license": "GPL-2.0",
+    "downloads": 1104908
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "category": "AI",
+    "platforms": "WML",
+    "description": "Run large language models locally and build apps with a private AI assistant.",
+    "repo": "ollama/ollama",
+    "language": "Go",
+    "forks": 19743,
+    "issues": 5271,
+    "license": "MIT",
+    "downloads": 455353,
+    "stars": 190849,
+    "release": {
+      "tag": "v0.40.25",
+      "date": "2026-12-19",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+      "files": [
+        "install.ps1",
+        "install.sh",
+        "ollama-darwin.tgz",
+        "Ollama-darwin.zip",
+        "ollama-linux-amd64-mlx.tar.zst",
+        "ollama-linux-amd64-rocm.tar.zst",
+        "ollama-linux-amd64.tar.zst",
+        "ollama-linux-arm64-jetpack6.tar.zst",
+        "ollama-linux-arm64.tar.zst",
+        "ollama-windows-amd64-mlx.zip",
+        "ollama-windows-amd64-rocm.zip",
+        "ollama-windows-amd64.zip",
+        "ollama-windows-arm64.zip",
+        "Ollama.dmg",
+        "OllamaSetup.exe",
+        "sha256sum.txt"
+      ]
+    }
+  },
+  {
+    "id": "cherry-studio",
+    "name": "Cherry Studio",
+    "category": "AI",
+    "platforms": "WML",
+    "description": "Manage AI assistants, models and knowledge bases in one place.",
+    "repo": "CherryHQ/cherry-studio",
+    "language": "TypeScript",
+    "forks": 5424,
+    "issues": 4319,
+    "license": "AGPL-3.0",
+    "downloads": 6102,
+    "stars": 54630,
+    "release": {
+      "tag": "v2.2.9",
+      "date": "2026-12-20",
+      "url": "https://github.com/CherryHQ/cherry-studio/releases/tag/v2.2.9",
+      "files": [
+        "Cherry-Studio-2.2.9-linux-arm64.AppImage",
+        "Cherry-Studio-2.2.9-linux-arm64.deb",
+        "Cherry-Studio-2.2.9-linux-arm64.rpm",
+        "Cherry-Studio-2.2.9-linux-x64.AppImage",
+        "Cherry-Studio-2.2.9-linux-x64.deb",
+        "Cherry-Studio-2.2.9-linux-x64.rpm",
+        "Cherry-Studio-2.2.9-mac-arm64.dmg",
+        "Cherry-Studio-2.2.9-mac-arm64.zip",
+        "Cherry-Studio-2.2.9-mac-arm64.zip.blockmap",
+        "Cherry-Studio-2.2.9-mac-x64.dmg",
+        "Cherry-Studio-2.2.9-mac-x64.zip",
+        "Cherry-Studio-2.2.9-mac-x64.zip.blockmap",
+        "Cherry-Studio-2.2.9-win-arm64-portable.exe",
+        "Cherry-Studio-2.2.9-win-arm64-setup.exe",
+        "Cherry-Studio-2.2.9-win-arm64-setup.exe.blockmap",
+        "Cherry-Studio-2.2.9-win-x64-portable.exe",
+        "Cherry-Studio-2.2.9-win-x64-setup.exe",
+        "Cherry-Studio-2.2.9-win-x64-setup.exe.blockmap",
+        "latest-linux-arm64.yml",
+        "latest-linux.yml",
+        "latest-mac.yml",
+        "latest.yml",
+        "release-history.json"
+      ]
+    }
+  },
+  {
+    "id": "newpipe",
+    "name": "NewPipe",
+    "category": "Media",
+    "platforms": "A",
+    "description": "Watch videos and listen to background audio in a lightweight Android player.",
+    "repo": "TeamNewPipe/NewPipe",
+    "language": "Java",
+    "forks": 4129,
+    "issues": 1451,
+    "license": "GPL-3.0",
+    "downloads": 145205,
+    "stars": 41516,
+    "release": {
+      "tag": "v0.29.3",
+      "date": "2026-11-10",
+      "url": "https://github.com/TeamNewPipe/NewPipe/releases/tag/v0.29.3",
+      "files": [
+        "NewPipe_v0.29.3.apk",
+        "NewPipe_v0.29.3_apksigner31.apk"
+      ]
+    }
+  },
+  {
+    "id": "thunderbird-android",
+    "name": "K-9 Mail",
+    "category": "Social",
+    "platforms": "A",
+    "description": "Manage multiple email accounts with a privacy-focused mail client.",
+    "repo": "thunderbird/thunderbird-android",
+    "language": "Kotlin",
+    "forks": 2950,
+    "issues": 1174,
+    "license": "Apache-2.0",
+    "downloads": 30450,
+    "stars": 14424,
+    "release": {
+      "tag": "K9MAIL_26_1",
+      "date": "2026-12-14",
+      "url": "https://github.com/thunderbird/thunderbird-android/releases/tag/K9MAIL_26_1",
+      "files": [
+        "k9mail-26.1.apk"
+      ]
+    }
+  },
+  {
+    "id": "koreader",
+    "name": "KOReader",
+    "category": "Reading",
+    "platforms": "AL",
+    "description": "Read and annotate digital books with a configurable document viewer.",
+    "repo": "koreader/koreader",
+    "language": "Lua",
+    "forks": 2117,
+    "issues": 1424,
+    "license": "AGPL-3.0",
+    "downloads": 492557,
+    "stars": 31932,
+    "release": {
+      "tag": "v2026.07.1",
+      "date": "2026-08-01",
+      "url": "https://github.com/koreader/koreader/releases/tag/v2026.07.1",
+      "files": [
+        "koreader-android-arm-v2026.07.1.apk",
+        "koreader-android-arm64-v2026.07.1.apk",
+        "koreader-android-x86-v2026.07.1.apk",
+        "koreader-cervantes-v2026.07.1.zip",
+        "koreader-kindle-legacy-v2026.07.1.zip",
+        "koreader-kindle-v2026.07.1.zip",
+        "koreader-kindlehf-v2026.07.1.zip",
+        "koreader-kindlepw2-v2026.07.1.zip",
+        "koreader-kobo-v2026.07.1.zip",
+        "koreader-kobov5-v2026.07.1.zip",
+        "koreader-linux-arm64-v2026.07.1.tar.xz",
+        "koreader-linux-armhf-v2026.07.1.tar.xz",
+        "koreader-linux-x86_64-v2026.07.1.tar.xz",
+        "koreader-pocketbook-v2026.07.1.zip",
+        "koreader-remarkable-aarch64-v2026.07.1.zip",
+        "koreader-remarkable-v2026.07.1.targz",
+        "koreader-remarkable-v2026.07.1.zip",
+        "koreader-v2026.07.1-aarch64.AppImage",
+        "koreader-v2026.07.1-armhf.AppImage",
+        "koreader-v2026.07.1-x86_64.AppImage",
+        "koreader_2026.07.1-1_amd64.deb",
+        "koreader_2026.07.1-1_arm64.deb",
+        "koreader_2026.07.1-1_armhf.deb"
       ]
     }
   }

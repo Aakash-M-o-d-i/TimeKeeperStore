@@ -1,3 +1,4 @@
+import { AccountPanel } from "./account";
 import React, { useState } from "react";
 import {
   Download,
@@ -228,6 +229,7 @@ export function Profile() {
   } = useStore();
   return (
     <div className="profile">
+      <AccountPanel />
       <section className="panel">
         <h2>My library</h2>
         {[

@@ -226,7 +226,7 @@ License: MIT https://github.com/icons8/line-awesome/blob/master/LICENSE.md
 
 Time Keeper Store adapts Komi Store's native layouts, navigation, color and typography specifications for the web. Modified for React, web storage, browser downloads and Time Keeper branding.
 Komi Store contributors, https://github.com/komi-store/komi-store at efda530. Apache License 2.0, see komi-license.txt.
-Japanese labels use a subset of Noto Sans JP. Additional icons from NewPipe, KOReader and Cherry Studio identify the corresponding projects.
+Additional icons from NewPipe, KOReader and Cherry Studio identify the corresponding projects.
 @fontsource-variable/noto-sans
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic) NotoSans-Italic[wdth,wght].ttf: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 

@@ -5,3 +5,5 @@ playwright-report/
 android/build/
 *.keystore
 .env*
+!.env.example
+.data/

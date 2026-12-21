@@ -4,7 +4,7 @@ A GitHub release browser inspired by [Komi Store](https://github.com/komi-store/
 
 [Download website ZIP](https://github.com/Aakash-M-o-d-i/TimeKeeperStore/raw/refs/heads/main/downloads/TimeKeeperStore-web.zip) · [Android debug APK](https://github.com/Aakash-M-o-d-i/TimeKeeperStore/raw/refs/heads/main/downloads/TimeKeeperStore-debug.apk)
 
-![Time Keeper Store in the Manga theme](docs/store.png)
+![Time Keeper Store landing page](docs/landing.webp)
 
 ## Website
 
@@ -15,11 +15,25 @@ npm ci
 npm run dev
 ```
 
-Run `npm run build` for a production build. Serve the contents of `dist/` at the root of an HTTPS origin. The production service worker precaches the interface and bundled catalog. Installation depends on browser support. No backend, API token or user account is needed.
+The web app opens on an English landing page. Visitors can explore without an account. To run the production site, use `npm run build` followed by `npm start` and open `http://localhost:3000`. The website ZIP already includes the built `dist/` and the Node server. After extraction run `npm ci --omit=dev` and `npm start`.
+
+### Accounts
+
+Run the server on Node 24 with persistent storage. Email accounts use salted scrypt password hashes. Seven-day sessions use HttpOnly cookies and server-side expiry. Email ownership verification and password recovery are not included. Libraries are kept in separate local storage entries for guests and each account on the device. Anyone with access to the same browser profile can inspect local data. Changing devices does not sync the library.
+
+Copy `.env.example` to `.env` to configure the server. For deployment, put the Node server behind HTTPS and set `APP_ORIGIN` to the full public origin including the scheme. Keep the SQLite file on a persistent private volume outside `dist/`. Serve the UI and `/api/auth` from the same origin. Static hosting alone supports guest browsing. The standalone Android WebView opens the guest catalog and does not connect to the website’s account server.
+
+### Enable Google sign-in
+
+1. Configure the consent screen and create a **Web application** OAuth client in [Google Cloud](https://console.cloud.google.com/auth/clients).
+2. Add authorized JavaScript origins for your deployment and local testing, such as `http://localhost:3000` or `http://localhost:5173`. Include the port and omit paths.
+3. Set `GOOGLE_CLIENT_ID` to the public client ID in the server environment or `.env`. Restart the server. The project uses Google Identity Services and verifies the signed ID token on the server. No client secret is used.
+
+Google login creates an account on first use. Password accounts are never linked automatically by matching email. Until a client ID is configured, registration and login work by email only.
 
 ## Tests
 
-Run `npx playwright install chromium` and then `npm test`. To use an existing Chromium instead, run `CHROMIUM_PATH=/usr/bin/chromium npm test`. Tests build the site, launch a preview server and use controlled GitHub responses. They cover desktop and phone layouts, search, bookmarks, collections, release selection, download history and offline launch.
+Run `npx playwright install chromium` and then `npm test`. To use an existing Chromium instead, run `CHROMIUM_PATH=/usr/bin/chromium npm test`. Tests exercise the account service, build the site, launch a temporary server with in-memory SQLite and use controlled GitHub responses. The Google identity verifier is mocked during automated tests. They cover desktop and phone layouts, search, bookmarks, collections, release selection, download history and offline launch.
 
 ## Android
 
@@ -42,4 +56,4 @@ The script compiles the web assets and Java activity, aligns the APK, signs it w
 
 ## Artwork
 
-The store icon is adapted from the supplied clock and hands artwork. The Mount Fuji masthead is an original generated illustration. The Manga and Classic themes adapt the native Komi Store interface at [efda530](https://github.com/komi-store/komi-store/tree/efda530) to React. See the [Apache 2.0 license](public/komi-license.txt). App logos identify their respective projects and come from [selfh.st icons](https://github.com/selfhst/icons) and project repositories. See [notices](public/notices.txt) for credits and library licenses.
+The store icon is adapted from the supplied clock and hands artwork. The landing page illustration and Mount Fuji masthead are original generated artwork. The Manga and Classic themes adapt the native Komi Store interface at [efda530](https://github.com/komi-store/komi-store/tree/efda530) to React. See the [Apache 2.0 license](public/komi-license.txt). App logos identify their respective projects and come from [selfh.st icons](https://github.com/selfhst/icons) and project repositories. See [notices](public/notices.txt) for credits and library licenses.

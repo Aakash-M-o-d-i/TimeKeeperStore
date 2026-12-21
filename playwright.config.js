@@ -7,8 +7,8 @@ export default defineConfig({
   },
   webServer: {
     command:
-      "npm run build && node_modules/.bin/vite preview --host 127.0.0.1 --strictPort --bypass-lock",
+      "npm run build && AUTH_DB=:memory: PORT=4173 node server/start.mjs",
     url: "http://127.0.0.1:4173",
   },
-  timeout: 15000,
+  timeout: 30000,
 });

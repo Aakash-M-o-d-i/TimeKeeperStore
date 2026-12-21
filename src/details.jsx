@@ -1,3 +1,4 @@
+import { englishCopy } from "./english";
 import React, { useState } from "react";
 import Markdown from "react-markdown";
 import {
@@ -73,7 +74,10 @@ function Text({ children }) {
             ),
         }}
       >
-        {children || "No description provided."}
+        {englishCopy(
+          children,
+          "English text is unavailable. Open GitHub to read the original.",
+        )}
       </Markdown>
     </div>
   );
@@ -116,7 +120,8 @@ function RepoContent({ app, tab, release }) {
   ) : rows.length ? (
     rows.map((item) => (
       <a key={item.id} className="file" href={item.html_url}>
-        #{item.number} {item.title} <ExternalLink />
+        #{item.number} {englishCopy(item.title, "View on GitHub")}{" "}
+        <ExternalLink />
       </a>
     ))
   ) : (
@@ -175,7 +180,7 @@ export function Details({ app }) {
             <Ellipsis />
           </button>
         </div>
-        <p>{app.description}</p>
+        <p>{englishCopy(app.description, app.repo)}</p>
         <div className="actions">
           <button onClick={() => show({ collect: app })}>
             <FolderHeart /> Collect

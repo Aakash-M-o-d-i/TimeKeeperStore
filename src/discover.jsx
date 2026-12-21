@@ -1,3 +1,4 @@
+import { englishCopy } from "./english";
 import { useFeed, filterFeed } from "./feed";
 import React, { useState, useEffect } from "react";
 import {
@@ -70,7 +71,7 @@ function Card({ app, rank, chart }) {
             </small>
           </span>
         </span>
-        <span className="desc">{app.description || app.repo}</span>
+        <span className="desc">{englishCopy(app.description, app.repo)}</span>
         <span className="tags">
           {[...app.platforms].map((p) => {
             const [label, Icon] = systems[p];
@@ -195,7 +196,7 @@ export function Discover({ charts }) {
           Load more <ArrowRight />
         </button>
       )}
-      <div className="end">続く · To be continued</div>
+      <div className="end">End of results</div>
     </>
   );
 }
@@ -319,7 +320,7 @@ export function Developer({ owner }) {
     <>
       <section className="panel">
         <h2>@{owner}</h2>
-        <p>{data?.bio}</p>
+        <p>{englishCopy(data?.bio)}</p>
         <a href={"https://github.com/" + owner}>
           <FaGithub /> GitHub
         </a>

@@ -27,6 +27,7 @@ import "@fontsource/anton/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import {
   catalog,
+  native,
   github,
   store,
   useStored,
@@ -39,15 +40,16 @@ import { Discover, SearchPage, Developer } from "./discover";
 import { Details } from "./details";
 import { Library, Profile, Overlay } from "./library";
 import "./style.css";
+import { Welcome, accountRequest } from "./account";
 
 const pages = {
-  Explore: [Compass, "発見", "Discover apps"],
-  "Top Charts": [ChartNoAxesCombined, "ランキング", "Charts & picks"],
-  Search: [Search, "検索", "Discover repositories"],
-  Library: [LibraryBig, "書庫", "Your library"],
-  Profile: [UserRound, "あなた", "Settings & preferences"],
-  app: [null, "詳細", "App details"],
-  developer: [null, "開発者", "Developer"],
+  Explore: [Compass, "Discover apps"],
+  "Top Charts": [ChartNoAxesCombined, "Charts & picks"],
+  Search: [Search, "Discover repositories"],
+  Library: [LibraryBig, "Your library"],
+  Profile: [UserRound, "Settings & preferences"],
+  app: [null, "App details"],
+  developer: [null, "Developer"],
 };
 const categories = {
   All: Layers,
@@ -60,19 +62,21 @@ const categories = {
   Tools: Wrench,
 };
 const navItems = Object.keys(pages).slice(0, 5);
+const welcomePages = ["Home", "Login", "Register"];
 function route() {
   const [name, arg] = location.hash.slice(1).split("/");
   try {
     const page = decodeURIComponent(name),
       group = decodeURIComponent(arg || "");
     if (
+      (!native && welcomePages.includes(page)) ||
       (navItems.includes(page) && (!group || page === "Library")) ||
       (page === "app" && /^[\w-]+\/[\w.-]+$/.test(group)) ||
       (page === "developer" && /^[\w-]+$/.test(group))
     )
       return { page, group };
   } catch {}
-  return { page: "Explore", group: "" };
+  return { page: native ? "Explore" : "Home", group: "" };
 }
 function RemoteApp({ repo }) {
   const { data, error } = useGithub("repos/" + repo);
@@ -82,14 +86,49 @@ function RemoteApp({ repo }) {
     <p>{error ? "Unable to load this repository." : "Loading…"}</p>
   );
 }
-function Store() {
+function App() {
+  const [session, setSession] = useState(null);
+  useEffect(() => {
+    if (native) return;
+    let subscribed = true;
+    const sync = () =>
+      accountRequest("session")
+        .then((data) => {
+          if (subscribed) setSession(data);
+        })
+        .catch(() => {
+          if (subscribed)
+            setSession((previous) => previous || { offline: true });
+        });
+    sync();
+    window.addEventListener("focus", sync);
+    window.addEventListener("online", sync);
+    return () => {
+      subscribed = false;
+      window.removeEventListener("focus", sync);
+      window.removeEventListener("online", sync);
+    };
+  }, []);
+  if (!session && !native)
+    return <div className="boot">Loading Time Keeper Store…</div>;
+  return (
+    <Store
+      key={session?.user?.id || "guest"}
+      session={session || {}}
+      updateUser={(user) => setSession((prev) => ({ ...prev, user }))}
+    />
+  );
+}
+function Store({ session, updateUser }) {
+  const { user } = session;
+  const prefix = user ? "account:" + user.id + ":" : "";
   const [{ page, group }, navigate] = useState(route);
   const [platform, setPlatform] = useStored("platform", "");
-  const [saved, setSaved] = useStored("saved", []);
-  const [collections, setCollections] = useStored("collections", []);
-  const [downloads, setDownloads] = useStored("downloads", []);
-  const [viewed, setViewed] = useStored("viewed", []);
-  const [hidden, setHidden] = useStored("hidden", []);
+  const [saved, setSaved] = useStored(prefix + "saved", []);
+  const [collections, setCollections] = useStored(prefix + "collections", []);
+  const [downloads, setDownloads] = useStored(prefix + "downloads", []);
+  const [viewed, setViewed] = useStored(prefix + "viewed", []);
+  const [hidden, setHidden] = useStored(prefix + "hidden", []);
   const [theme, setTheme] = useStored("theme", "Manga");
   const [paper, setPaper] = useStored("paper", "Day");
   const [accent, setAccent] = useStored("accent", "Crimson");
@@ -155,7 +194,7 @@ function Store() {
   useEffect(() => {
     document.documentElement.className = [theme, current, accent].join(" ");
     document.title =
-      page === "Explore"
+      page === "Explore" || page === "Home"
         ? "Time Keeper Store"
         : (app?.name || group || page) + " · Time Keeper Store";
     document.querySelector('meta[name="theme-color"]').content =
@@ -199,6 +238,8 @@ function Store() {
     show({ share: url });
   }
   const context = {
+    ...session,
+    updateUser,
     platform,
     setPlatform,
     category,
@@ -234,16 +275,21 @@ function Store() {
     record,
     share,
   };
-  const [, jp, subtitle] = pages[page];
+  if (welcomePages.includes(page))
+    return (
+      <store.Provider value={context}>
+        <Welcome page={page} />
+        {modal && <Overlay />}
+      </store.Provider>
+    );
+  const [, subtitle] = pages[page];
   return (
     <store.Provider value={context}>
       <aside>
-        <h4>
-          Browse <span>航行</span>
-        </h4>
+        <h4>Browse</h4>
         <nav>
           {navItems.map((name) => {
-            const [Icon, label] = pages[name];
+            const [Icon] = pages[name];
             return (
               <button
                 key={name}
@@ -254,16 +300,13 @@ function Store() {
               >
                 <Icon />
                 <b>{name}</b>
-                <small>{label}</small>
               </button>
             );
           })}
         </nav>
         {browse && (
           <>
-            <h4>
-              Platform <span>対応</span>
-            </h4>
+            <h4>Platform</h4>
             {Object.entries(platforms).map(([key, [label, Icon]]) => (
               <button
                 key={key}
@@ -284,9 +327,7 @@ function Store() {
         )}
         {page === "Explore" && (
           <>
-            <h4>
-              Categories <span>部門</span>
-            </h4>
+            <h4>Categories</h4>
             {Object.entries(categories).map(([label, Icon]) => (
               <button
                 key={label}
@@ -305,6 +346,16 @@ function Store() {
           </>
         )}
         <div className="sideFoot">
+          {!native && (
+            <button
+              title={user ? "My account" : "Log in"}
+              aria-label={user ? "My account" : "Log in"}
+              onClick={() => go(user ? "Profile" : "Login")}
+            >
+              <UserRound />
+              {user ? "My account" : "Log in"}
+            </button>
+          )}
           <button
             title="Appearance"
             aria-label="Appearance"
@@ -325,7 +376,7 @@ function Store() {
             <button
               className="brand"
               aria-label="Time Keeper Store home"
-              onClick={() => go("Explore")}
+              onClick={() => go(native ? "Explore" : "Home")}
             >
               <img src="/icon-192.png" alt="" />
             </button>
@@ -348,9 +399,7 @@ function Store() {
                 page
               )}
             </h1>
-            <small>
-              {jp} <i /> {subtitle}
-            </small>
+            <small>{subtitle}</small>
           </div>
           <div className="art" />
           <div className="tools">
@@ -430,7 +479,7 @@ function Store() {
     </store.Provider>
   );
 }
-createRoot(document.getElementById("root")).render(<Store />);
+createRoot(document.getElementById("root")).render(<App />);
 if (
   import.meta.env.PROD &&
   !navigator.userAgent.includes("TimeKeeperAndroid") &&

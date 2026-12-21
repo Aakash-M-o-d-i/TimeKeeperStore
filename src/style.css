@@ -5,11 +5,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: JP;
-  src: url("/japanese.ttf");
-  font-display: swap;
-}
 :root {
   --page: #f1eadc;
   --panel: #faf5ea;
@@ -21,7 +16,7 @@
   --accent: #d8202a;
   --contrast: white;
   --display: "Anton", Impact, sans-serif;
-  --mono: "JetBrains Mono", JP, monospace;
+  --mono: "JetBrains Mono", monospace;
   --side: 222px;
   --radius: 0px;
   --border: 2.5px solid var(--edge);
@@ -31,7 +26,6 @@
   --pad: clamp(18px, 2.1vw, 38px);
   font:
     15px Body,
-    JP,
     sans-serif;
   color: var(--ink);
   background: var(--page);
@@ -75,9 +69,9 @@
   --contrast: var(--page);
 }
 .Classic {
-  font-family: Nunito, JP, sans-serif;
+  font-family: Nunito, sans-serif;
   --display: Nunito, sans-serif;
-  --mono: Geist, JP, monospace;
+  --mono: Geist, monospace;
   --edge: var(--line);
   --border: 1px solid var(--edge);
   --radius: 20px;

@@ -4,7 +4,7 @@ const click = (p, name) => button(p, name).click();
 test.beforeEach(async ({ page }) => {
   await page.route("https://api.github.com/**", (r) => r.abort());
   await page.route("https://raw.githubusercontent.com/**", (r) => r.abort());
-  await page.goto("/");
+  await page.goto("/#Explore");
 });
 test("browse, save and collect", async ({ page }) => {
   await click(page, "Save Obsidian");
@@ -92,7 +92,7 @@ test("phone navigation and native host controls", async ({ browser }) => {
     userAgent: "TimeKeeperAndroid",
   });
   await page.route("https://raw.githubusercontent.com/**", (r) => r.abort());
-  await page.goto("/");
+  await page.goto("/#Explore");
   await click(page, "Top Charts");
   await click(page, "Popular");
   await expect(page.locator(".card")).toHaveCount(25);

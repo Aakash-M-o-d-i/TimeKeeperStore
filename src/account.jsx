@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { native, useStore, catalog, systems } from "./store";
+import { native, useStore, systems } from "./store";
 import { Grid } from "./discover";
 import "./landing.css";
 
@@ -56,9 +56,17 @@ export function AccountPanel() {
       </p>
       <div className="actions">
         {user ? (
-          <button onClick={logout}>
-            <LogOut /> Log out
-          </button>
+          <>
+            <button className="primary" onClick={() => go("Submissions")}>
+              My submissions
+            </button>
+            {user.isAdmin && (
+              <button onClick={() => go("Admin")}>Admin panel</button>
+            )}
+            <button onClick={logout}>
+              <LogOut /> Log out
+            </button>
+          </>
         ) : (
           <>
             <button className="primary" onClick={() => go("Login")}>
@@ -68,6 +76,11 @@ export function AccountPanel() {
           </>
         )}
       </div>
+      {user && (
+        <small className="accountId">
+          Account ID <code>{user.id}</code>
+        </small>
+      )}
       {error && <p role="alert">{error}</p>}
     </section>
   );
@@ -146,7 +159,13 @@ function AccountForm({ register }) {
     setError("");
     try {
       const { user } = await accountRequest(action, values);
-      go("Profile");
+      go(
+        location.hash === "#Admin"
+          ? "Admin"
+          : location.hash === "#Submissions"
+            ? "Submissions"
+            : "Profile",
+      );
       updateUser(user);
     } catch (e) {
       setError(
@@ -259,7 +278,7 @@ function AccountForm({ register }) {
 }
 
 export function Welcome({ page }) {
-  const { go, user, hidden } = useStore();
+  const { go, user, hidden, apps: catalog } = useStore();
   const [menu, setMenu] = useState(false);
   const home = page === "Home" || user;
   function visit(to) {

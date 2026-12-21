@@ -8,7 +8,8 @@
     "build": "vite build && node scripts/offline.mjs",
     "android": "npm run build && bash android/build.sh",
     "start": "node --env-file-if-exists=.env server/start.mjs",
-    "package:web": "npm run build && node scripts/package-web.mjs"
+    "package:web": "npm run build && node scripts/package-web.mjs",
+    "admin": "node --env-file-if-exists=.env server/admin.mjs"
   },
   "repository": {
     "type": "git",

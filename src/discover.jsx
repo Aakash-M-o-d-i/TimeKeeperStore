@@ -23,7 +23,6 @@ import {
   Tabs,
   useGithub,
   parseRepo,
-  catalog,
   platforms,
 } from "./store";
 
@@ -131,7 +130,8 @@ function Card({ app, rank, chart }) {
   );
 }
 export function Grid({ apps, chart, empty = "No apps match your filters." }) {
-  const { compact } = useStore();
+  const { compact, visible } = useStore();
+  apps = visible(apps);
   return apps.length ? (
     <div className={"grid " + (compact ? "compact" : "")}>
       {apps.map((app, i) => (
@@ -150,13 +150,16 @@ export function Discover({ charts }) {
     platform,
     category,
     chooseCategory,
+    apps: catalog,
+    visible,
     hidden,
     chart,
     setChart,
     setPlatform,
   } = useStore();
   const remote = useFeed(charts ? chart : "Explore", platform);
-  const apps = filterFeed(remote, {
+  const apps = filterFeed(visible(remote), {
+    catalog,
     platform,
     hidden,
     category,
@@ -201,7 +204,7 @@ export function Discover({ charts }) {
   );
 }
 export function SearchPage() {
-  const { platform, query, setQuery, hidden } = useStore();
+  const { platform, query, setQuery, hidden, apps: catalog } = useStore();
   const term = query.trim();
   const [debounced, setDebounced] = useState("");
   useEffect(() => {
@@ -238,7 +241,11 @@ export function SearchPage() {
   const results =
     data?.items
       .map(parseRepo)
-      .filter((a) => !hidden.includes(a.id) && !apps.includes(a)) || [];
+      .filter(
+        (a) =>
+          !hidden.includes(a.id) &&
+          !apps.some((b) => b.repo.toLowerCase() === a.repo.toLowerCase()),
+      ) || [];
   return (
     <>
       <div className="searchBox">
@@ -314,6 +321,7 @@ export function Developer({ owner }) {
     "users/" + owner + "/repos?sort=updated&per_page=100",
   );
   const [q, set] = useState("");
+  const { apps: catalog } = useStore();
   const fallback = catalog.filter((a) => a.repo.split("/")[0] === owner);
   const apps = repos.data?.map(parseRepo) || fallback;
   return (

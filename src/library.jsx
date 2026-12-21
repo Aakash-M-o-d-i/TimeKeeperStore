@@ -86,6 +86,7 @@ function Updates({ downloads }) {
 export function Library() {
   const {
     saved,
+    visible,
     collections,
     setCollections,
     downloads,
@@ -143,7 +144,7 @@ export function Library() {
               >
                 <FolderHeart />
                 {c.name}
-                <small>{c.apps.length}</small>
+                <small>{visible(c.apps).length}</small>
                 <ChevronRight />
               </button>
             ))}

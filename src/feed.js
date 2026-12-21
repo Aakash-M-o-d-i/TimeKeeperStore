@@ -107,7 +107,10 @@ export function useFeed(source, platform) {
   return state.key === key ? state.apps : [];
 }
 
-export function filterFeed(remote, { platform, hidden, category, chart }) {
+export function filterFeed(
+  remote,
+  { platform, hidden, category, chart, catalog },
+) {
   const matches = (a) =>
     !hidden.includes(a.id) &&
     a.platforms.includes(platform) &&
@@ -123,7 +126,8 @@ export function filterFeed(remote, { platform, hidden, category, chart }) {
       ...items.filter((a) => !catalog.some((b) => b.id === a.id)),
     ];
   const results = remote.length ? items : local;
-  if (chart === "Popular") return results.sort((a, b) => b.stars - a.stars);
+  if (chart === "Popular")
+    return results.sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
   if (chart === "Releases")
     return results.sort((a, b) =>
       (b.date || b.release?.date || "").localeCompare(

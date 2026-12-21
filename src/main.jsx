@@ -26,16 +26,18 @@ import {
 import "@fontsource/anton/latin-400.css";
 import "@fontsource/jetbrains-mono/latin-500.css";
 import {
-  catalog,
   native,
   github,
   store,
+  useStore,
   useStored,
   platforms,
   PlatformSelect,
   useGithub,
   parseRepo,
 } from "./store";
+import { Portal } from "./portal";
+import { catalogPolicy } from "./catalogPolicy";
 import { Discover, SearchPage, Developer } from "./discover";
 import { Details } from "./details";
 import { Library, Profile, Overlay } from "./library";
@@ -48,6 +50,8 @@ const pages = {
   Search: [Search, "Discover repositories"],
   Library: [LibraryBig, "Your library"],
   Profile: [UserRound, "Settings & preferences"],
+  Admin: [ShieldCheck, "Super admin panel"],
+  Submissions: [Layers, "Publisher portal"],
   app: [null, "App details"],
   developer: [null, "Developer"],
 };
@@ -62,6 +66,7 @@ const categories = {
   Tools: Wrench,
 };
 const navItems = Object.keys(pages).slice(0, 5);
+const portalPages = ["Admin", "Submissions"];
 const welcomePages = ["Home", "Login", "Register"];
 function route() {
   const [name, arg] = location.hash.slice(1).split("/");
@@ -69,7 +74,8 @@ function route() {
     const page = decodeURIComponent(name),
       group = decodeURIComponent(arg || "");
     if (
-      (!native && welcomePages.includes(page)) ||
+      (!native &&
+        (welcomePages.includes(page) || portalPages.includes(page))) ||
       (navItems.includes(page) && (!group || page === "Library")) ||
       (page === "app" && /^[\w-]+\/[\w.-]+$/.test(group)) ||
       (page === "developer" && /^[\w-]+$/.test(group))
@@ -79,7 +85,10 @@ function route() {
   return { page: native ? "Explore" : "Home", group: "" };
 }
 function RemoteApp({ repo }) {
+  const { isRemoved } = useStore();
   const { data, error } = useGithub("repos/" + repo);
+  if (data && isRemoved(data.full_name))
+    return <p>This app is no longer available in the store.</p>;
   return data ? (
     <Details app={parseRepo(data)} />
   ) : (
@@ -88,23 +97,38 @@ function RemoteApp({ repo }) {
 }
 function App() {
   const [session, setSession] = useState(null);
+  const [policy, storePolicy] = useStored("storePolicy", {});
+  const revision = React.useRef(0);
+  function updatePolicy({ listings, removed }) {
+    revision.current++;
+    storePolicy({ listings, removed });
+  }
   useEffect(() => {
     if (native) return;
     let subscribed = true;
-    const sync = () =>
+    const sync = () => {
+      const current = ++revision.current;
       accountRequest("session")
         .then((data) => {
-          if (subscribed) setSession(data);
+          if (subscribed && current === revision.current) {
+            setSession(data);
+            if (data.policy) updatePolicy(data.policy);
+          }
         })
         .catch(() => {
           if (subscribed)
             setSession((previous) => previous || { offline: true });
         });
+    };
     sync();
+    const timer = setInterval(() => {
+      if (!document.hidden) sync();
+    }, 30000);
     window.addEventListener("focus", sync);
     window.addEventListener("online", sync);
     return () => {
       subscribed = false;
+      clearInterval(timer);
       window.removeEventListener("focus", sync);
       window.removeEventListener("online", sync);
     };
@@ -115,11 +139,20 @@ function App() {
     <Store
       key={session?.user?.id || "guest"}
       session={session || {}}
-      updateUser={(user) => setSession((prev) => ({ ...prev, user }))}
+      policy={native ? undefined : policy}
+      updatePolicy={updatePolicy}
+      updateUser={(user) => {
+        revision.current++;
+        setSession((prev) => ({ ...prev, user }));
+      }}
     />
   );
 }
-function Store({ session, updateUser }) {
+function Store({ session, updateUser, policy, updatePolicy }) {
+  const { apps, visible, isRemoved } = React.useMemo(
+    () => catalogPolicy(policy),
+    [policy],
+  );
   const { user } = session;
   const prefix = user ? "account:" + user.id + ":" : "";
   const [{ page, group }, navigate] = useState(route);
@@ -146,9 +179,13 @@ function Store({ session, updateUser }) {
   const detail = page === "app" || page === "developer" || !!group;
   const browse = ["Explore", "Top Charts", "Search"].includes(page);
   const app =
-    catalog.find((a) => a.repo === group) ||
-    viewed.find((a) => a.repo === group) ||
-    saved.find((a) => a.repo === group);
+    !isRemoved(group) &&
+    (apps.find((a) => a.repo.toLowerCase() === group.toLowerCase()) ||
+      viewed.find((a) => a.repo === group) ||
+      saved.find((a) => a.repo === group));
+  useEffect(() => {
+    if (isRemoved(modal?.actions?.repo || modal?.collect?.repo)) show(null);
+  }, [modal, isRemoved]);
   function go(page, group = "") {
     show(null);
     const hash =
@@ -239,6 +276,10 @@ function Store({ session, updateUser }) {
   }
   const context = {
     ...session,
+    apps,
+    visible,
+    isRemoved,
+    updatePolicy,
     updateUser,
     platform,
     setPlatform,
@@ -250,13 +291,13 @@ function Store({ session, updateUser }) {
     setTab,
     query,
     setQuery,
-    saved,
+    saved: visible(saved),
     save,
     collections,
     setCollections,
-    downloads,
+    downloads: downloads.filter((file) => !isRemoved(file.repo)),
     setDownloads,
-    viewed,
+    viewed: visible(viewed),
     setViewed,
     hidden,
     setHidden,
@@ -275,10 +316,11 @@ function Store({ session, updateUser }) {
     record,
     share,
   };
-  if (welcomePages.includes(page))
+  const needsLogin = portalPages.includes(page) && !user;
+  if (welcomePages.includes(page) || needsLogin)
     return (
       <store.Provider value={context}>
-        <Welcome page={page} />
+        <Welcome page={needsLogin ? "Login" : page} />
         {modal && <Overlay />}
       </store.Provider>
     );
@@ -346,6 +388,18 @@ function Store({ session, updateUser }) {
           </>
         )}
         <div className="sideFoot">
+          {user && (
+            <button title="My submissions" onClick={() => go("Submissions")}>
+              <Layers />
+              <b>My submissions</b>
+            </button>
+          )}
+          {user?.isAdmin && (
+            <button title="Admin panel" onClick={() => go("Admin")}>
+              <ShieldCheck />
+              <b>Admin panel</b>
+            </button>
+          )}
           {!native && (
             <button
               title={user ? "My account" : "Log in"}
@@ -457,8 +511,15 @@ function Store({ session, updateUser }) {
           {page === "Search" && <SearchPage />}
           {page === "Library" && <Library />}
           {page === "Profile" && <Profile />}
+          {portalPages.includes(page) && (
+            <Portal key={page} admin={page === "Admin"} />
+          )}
           {page === "app" &&
-            (app ? (
+            (isRemoved(group) ? (
+              <p className="panel">
+                This app is no longer available in the store.
+              </p>
+            ) : app ? (
               <Details key={group} app={app} />
             ) : (
               <RemoteApp repo={group} />

@@ -1,3 +1,4 @@
+import { createPortal } from "./portal.mjs";
 import {
   randomBytes,
   randomUUID,
@@ -82,14 +83,23 @@ export function createAuth({
     res.locals.session = token ? digest(token) : null;
     next();
   });
-  app.get("/session", (req, res) => {
-    const user = db
-      .prepare(
-        "SELECT id,email,name FROM accounts JOIN sessions ON account=id WHERE hash=? AND expires>?",
-      )
-      .get(res.locals.session, Date.now());
-    res.json({ user: user || null, clientId });
+  const portal = createPortal(db);
+  const role = (user) =>
+    portal.isAdmin(user.id)
+      ? { ...publicUser(user), isAdmin: true }
+      : publicUser(user);
+  const account = db.prepare(
+    "SELECT id,email,name FROM accounts JOIN sessions ON account=id WHERE hash=? AND expires>?",
+  );
+  app.use((req, res, next) => {
+    const user = account.get(res.locals.session, Date.now());
+    res.locals.user = user ? role(user) : null;
+    next();
   });
+  app.get("/session", (req, res) =>
+    res.json({ user: res.locals.user, clientId, policy: portal.snapshot() }),
+  );
+  app.use("/portal", portal.router);
   const revoke = (res) =>
     db
       .prepare("DELETE FROM sessions WHERE hash=? OR expires<=?")
@@ -104,7 +114,7 @@ export function createAuth({
     );
     res
       .cookie(cookie, token, { ...res.locals.options, maxAge: lifetime })
-      .json({ user: publicUser(user) });
+      .json({ user: role(user) });
   }
   app.post("/logout", (req, res) => {
     revoke(res);

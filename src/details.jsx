@@ -1,3 +1,4 @@
+import { RemoveApp } from "./portal";
 import { englishCopy } from "./english";
 import React, { useState } from "react";
 import Markdown from "react-markdown";
@@ -129,7 +130,7 @@ function RepoContent({ app, tab, release }) {
   );
 }
 export function Details({ app }) {
-  const { platform, show, go, record, share } = useStore();
+  const { platform, show, go, record, share, user } = useStore();
   const [tab, setTab] = useState("About");
   const [version, choose] = useState(0);
   const [filter, setFilter] = useState(
@@ -180,7 +181,9 @@ export function Details({ app }) {
             <Ellipsis />
           </button>
         </div>
-        <p>{englishCopy(app.description, app.repo)}</p>
+        <p className="appDescription">
+          {englishCopy(app.description, app.repo)}
+        </p>
         <div className="actions">
           <button onClick={() => show({ collect: app })}>
             <FolderHeart /> Collect
@@ -194,6 +197,7 @@ export function Details({ app }) {
             GitHub <ExternalLink />
           </a>
         </div>
+        {user?.isAdmin && <RemoveApp app={app} />}
         <button
           className="primary release"
           disabled={!release}

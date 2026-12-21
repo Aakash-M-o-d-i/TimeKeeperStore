@@ -23,6 +23,26 @@ Run the server on Node 24 with persistent storage. Email accounts use salted scr
 
 Copy `.env.example` to `.env` to configure the server. For deployment, put the Node server behind HTTPS and set `APP_ORIGIN` to the full public origin including the scheme. Keep the SQLite file on a persistent private volume outside `dist/`. Serve the UI and `/api/auth` from the same origin. Static hosting alone supports guest browsing. The standalone Android WebView opens the guest catalog and does not connect to the website’s account server.
 
+### Super admin and app submissions
+
+The hosted website and installed web app share one moderation queue. The standalone Android guest build uses its own catalog.
+
+1. Start the Node server and register your own account. Open **Profile** and copy your **Account ID**. Use the ID from your own session, since a password account's email address is unverified.
+2. In a second terminal on the server, from the same directory with the same persistent `AUTH_DB`, run the following command. Replace `ACCOUNT_ID` with the copied ID.
+
+   ```sh
+   npm run admin -- ACCOUNT_ID
+   ```
+
+3. Sign in again at [/#Admin](http://localhost:3000/#Admin) or open **Profile → Admin panel**. On a hosted site, append `/#Admin` to its origin.
+
+There is one super admin. Assigning another account replaces the previous admin. Run `npm run admin -- --revoke` to remove access. Both actions end affected sessions. Only the server operator can assign this role. The database starts with no admin or default password.
+
+- Signed-in publishers open **Profile → My submissions → Submit app** or `/#Submissions`. Enter an app name, GitHub repository, English description, category and supported platforms. Publishers can follow the status, read a rejection reason and submit a corrected listing after rejection.
+- In **Review queue**, check the publisher details, description, repository and releases. Verify project ownership and file safety separately. Select **Approve & publish** or **Reject** with a reason. Use **Add app** to publish directly. The store links to GitHub releases and does not host installer uploads.
+- Search **Published** for bundled apps, approved submissions and the current Explore feed. Select **Remove from store** and confirm. Admins can also remove apps directly on their details page, including results from GitHub search or Top Charts. Use **Removed → Restore app** to reverse a removal.
+- The public catalog includes only approved submission data. External sources can independently list a public repository. Removing it hides it across the website, without affecting GitHub or previously downloaded files. Online visitors receive catalog changes on reload, window focus or within about 30 seconds while active. Offline visitors use the last cached catalog. Use the refresh button in the portal to check for new submissions or decisions.
+
 ### Enable Google sign-in
 
 1. Configure the consent screen and create a **Web application** OAuth client in [Google Cloud](https://console.cloud.google.com/auth/clients).
@@ -33,7 +53,7 @@ Google login creates an account on first use. Password accounts are never linked
 
 ## Tests
 
-Run `npx playwright install chromium` and then `npm test`. To use an existing Chromium instead, run `CHROMIUM_PATH=/usr/bin/chromium npm test`. Tests exercise the account service, build the site, launch a temporary server with in-memory SQLite and use controlled GitHub responses. The Google identity verifier is mocked during automated tests. They cover desktop and phone layouts, search, bookmarks, collections, release selection, download history and offline launch.
+Run `npx playwright install chromium` and then `npm test`. To use an existing Chromium instead, run `CHROMIUM_PATH=/usr/bin/chromium npm test`. Tests exercise the account service, build the site, launch temporary servers with isolated SQLite databases and use controlled GitHub responses. The portal test exercises role assignment and revocation, publisher permissions, review decisions, publication, removal and restoration. The Google identity verifier is mocked during automated tests. They cover desktop and phone layouts, search, bookmarks, collections, release selection, download history and offline launch.
 
 ## Android
 
